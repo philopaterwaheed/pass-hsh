@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0c1118;
+  --bg-panel: #121a24;
+  --bg-input: #0a0f15;
+  --line: #243041;
+  --ink: #e8eef6;
+  --muted: #8b9bb0;
+  --accent: #2dd4bf;
+  --accent-dim: #14b8a6;
+  --warn: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #163247 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #1a2a22 0%, transparent 50%),
+    linear-gradient(180deg, #0e1520 0%, var(--bg-deep) 45%, #0a1016 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-rise {
+  animation: rise 0.55s ease-out both;
+}
+
+.anim-rise-delay {
+  animation: rise 0.55s ease-out 0.12s both;
+}
+
+.anim-rise-late {
+  animation: rise 0.55s ease-out 0.24s both;
+}
+
+.accent-line {
+  animation: pulse-line 3.2s ease-in-out infinite;
+}
