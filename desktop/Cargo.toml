@@ -1,0 +1,10 @@
+[package]
+name = "pass-hsh-desktop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+argon2 = "0.5"
+fltk = { version = "1.5", features = ["fltk-bundled"] }
+hmac = "0.12"
+sha2 = "0.10"
