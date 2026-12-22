@@ -33,7 +33,7 @@ Run it with:
 
 The release executable is native to the build machine. To create a portable executable for another operating system or CPU architecture, build with Rust for that target (and its linker/toolchain). FLTK is bundled into the application; platform system libraries may still be required. The same source can be built on Linux, macOS, and Windows.
 
-GitHub Actions builds downloadable desktop archives for Windows, macOS, and Linux on pull requests, pushes, and manual workflow runs. Push a version tag such as `v1.0.0` to also publish the archives as a GitHub Release. Linux builds require a compatible glibc and desktop/X11 system libraries.
+GitHub Actions builds downloadable desktop archives for Windows, macOS, and Linux on pull requests, pushes, and manual workflow runs. Push any tag, such as `v1.0.0`, to also publish the archives as a GitHub Release. Linux builds require a compatible glibc and desktop/X11 system libraries.
 
 The Argon2id parameters are intentionally the same in both versions, including a 64 MiB memory cost. This preserves existing derived passwords, but means generation needs about 64 MiB of working memory. Lowering that cost would change every derived password and must be treated as a coordinated format change.
 
