@@ -5,7 +5,7 @@ use fltk::{
     enums::{Align, Color},
     frame::Frame,
     group::Flex,
-    input::{Input, SecretInput},
+    input::{Input, InputType},
     output::Output,
     prelude::*,
     window::Window,
@@ -67,8 +67,13 @@ fn main() {
     let mut password_label = Frame::default().with_label("Master password");
     password_label.set_align(Align::Left | Align::Inside);
     layout.fixed(&password_label, 20);
-    let password = SecretInput::default().with_size(0, 38);
-    layout.fixed(&password, 38);
+    let mut password_row = Flex::default().row();
+    let mut password = Input::default();
+    password.set_type(InputType::Secret);
+    let mut show_password = Button::default().with_label("Show");
+    password_row.fixed(&show_password, 80);
+    password_row.end();
+    layout.fixed(&password_row, 38);
 
     let mut context_label = Frame::default().with_label("Context text");
     context_label.set_align(Align::Left | Align::Inside);
@@ -99,6 +104,19 @@ fn main() {
 
     let context_input = context.clone();
     let password_input = password.clone();
+    let mut password_for_toggle = password.clone();
+    let mut is_password_visible = false;
+    show_password.set_callback(move |button| {
+        is_password_visible = !is_password_visible;
+        password_for_toggle.set_type(if is_password_visible {
+            InputType::Normal
+        } else {
+            InputType::Secret
+        });
+        password_for_toggle.redraw();
+        button.set_label(if is_password_visible { "Hide" } else { "Show" });
+    });
+
     let mut result_output = output.clone();
     let mut result_status = status.clone();
     derive_button.set_callback(move |_| {
