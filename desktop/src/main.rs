@@ -52,7 +52,7 @@ fn main() {
     app::background2(10, 15, 21);
     app::foreground(232, 238, 246);
 
-    let mut window = Window::new(100, 100, 540, 440, "pass-hsh");
+    let mut window = Window::new(100, 100, 540, 500, "pass-hsh");
     window.set_color(Color::from_rgb(18, 26, 36));
 
     let mut layout = Flex::default_fill().column();
@@ -98,6 +98,19 @@ fn main() {
     let mut copy_button = Button::default().with_label("Copy password");
     layout.fixed(&copy_button, 34);
 
+    let mut contact_row = Flex::default().row();
+    let mut author = Frame::default().with_label("Philopaater Waheed");
+    author.set_align(Align::Left | Align::Inside);
+    contact_row.fixed(&author, 190);
+    let mut github = Button::default().with_label("GitHub");
+    contact_row.fixed(&github, 72);
+    let mut linkedin = Button::default().with_label("LinkedIn");
+    contact_row.fixed(&linkedin, 84);
+    let mut website = Button::default().with_label("Website");
+    contact_row.fixed(&website, 74);
+    contact_row.end();
+    layout.fixed(&contact_row, 34);
+
     layout.end();
     window.end();
     window.show();
@@ -119,6 +132,27 @@ fn main() {
 
     let mut result_output = output.clone();
     let mut result_status = status.clone();
+    let mut github_status = status.clone();
+    github.set_callback(move |_| {
+        if let Err(error) = open::that("https://github.com/philopaterwaheed") {
+            github_status.set_label(&format!("Could not open GitHub: {error}"));
+        }
+    });
+
+    let mut linkedin_status = status.clone();
+    linkedin.set_callback(move |_| {
+        if let Err(error) = open::that("https://www.linkedin.com/in/philopater-waheed-561292227/") {
+            linkedin_status.set_label(&format!("Could not open LinkedIn: {error}"));
+        }
+    });
+
+    let mut website_status = status.clone();
+    website.set_callback(move |_| {
+        if let Err(error) = open::that("https://philopaterwaheed.github.io/") {
+            website_status.set_label(&format!("Could not open website: {error}"));
+        }
+    });
+
     derive_button.set_callback(move |_| {
         let password_value = password_input.value();
         let context_value = context_input.value();
